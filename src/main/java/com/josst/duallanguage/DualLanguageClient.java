@@ -29,34 +29,31 @@ import java.util.Map;
 public class DualLanguageClient implements ClientModInitializer {
     public static final String MOD_ID = "dual_language";
 
+    private static KeyMapping toggleSecondaryLanguage;
     private static boolean secondaryActive = false;
     private static int secondaryTicksRemaining = 0;
     private static int secondaryTranslationCount = 0;
     private static Language primaryLanguage = Language.getInstance();
     private static Language secondaryLanguage = Language.getInstance();
 
-    private final KeyMapping.Category category = KeyMapping.Category.register(
-            Identifier.fromNamespaceAndPath(MOD_ID, "main")
-    );
-
-    private final KeyMapping toggleSecondaryLanguage = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping(
-                    "key.dual_language.toggle_secondary",
-                    InputConstants.Type.KEYSYM,
-                    GLFW.GLFW_KEY_K,
-                    this.category
-            )
-    );
-
     @Override
     public void onInitializeClient() {
         DualLanguageConfig.load();
         DualLanguageConfig.save();
 
+        toggleSecondaryLanguage = KeyMappingHelper.registerKeyMapping(
+                new KeyMapping(
+                        "key.dual_language.toggle_secondary",
+                        InputConstants.Type.KEYSYM,
+                        GLFW.GLFW_KEY_K,
+                        KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"))
+                )
+        );
+
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new SecondaryLanguageReloadListener());
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (this.toggleSecondaryLanguage.consumeClick()) {
+            while (toggleSecondaryLanguage.consumeClick()) {
                 handleLanguageKeyPress();
 
                 if (client.player != null) {
@@ -79,6 +76,10 @@ public class DualLanguageClient implements ClientModInitializer {
                 }
             }
         });
+    }
+
+    public static KeyMapping getToggleSecondaryLanguageKey() {
+        return toggleSecondaryLanguage;
     }
 
     private static void handleLanguageKeyPress() {

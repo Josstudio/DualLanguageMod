@@ -15,7 +15,7 @@ public final class DualLanguageConfig {
     private static final String SECONDARY_LANGUAGE_KEY = "secondary_language";
     private static final String MODE_KEY = "mode";
     private static final String TIMER_SECONDS_KEY = "timer_seconds";
-    private static final String DEFAULT_SECONDARY_LANGUAGE = "es_es";
+    private static final String DEFAULT_SECONDARY_LANGUAGE = "es_mx";
     private static final Mode DEFAULT_MODE = Mode.TOGGLE;
     private static final int DEFAULT_TIMER_SECONDS = 30;
     public static final int MAX_TIMER_SECONDS = 300;

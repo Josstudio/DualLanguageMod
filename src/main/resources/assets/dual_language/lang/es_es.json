@@ -11,5 +11,10 @@
   "option.dual_language.mode.value": "Modo: %s",
   "option.dual_language.mode.toggle": "Toggle",
   "option.dual_language.mode.timer": "Temporizador",
-  "option.dual_language.timer_seconds": "Segundos del temporizador (máx. 300)"
+  "option.dual_language.timer_seconds": "Segundos del temporizador (máx. 300)",
+  "option.dual_language.key": "Tecla de activación",
+  "option.dual_language.key.value": "Tecla: %s",
+  "option.dual_language.key.waiting": "Presiona una tecla o botón del mouse...",
+  "option.dual_language.key.unavailable": "Tecla no disponible",
+  "option.dual_language.controls": "Controles..."
 }

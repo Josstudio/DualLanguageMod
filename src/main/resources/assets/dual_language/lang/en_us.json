@@ -11,5 +11,10 @@
   "option.dual_language.mode.value": "Mode: %s",
   "option.dual_language.mode.toggle": "Toggle",
   "option.dual_language.mode.timer": "Timer",
-  "option.dual_language.timer_seconds": "Timer seconds (max 300)"
+  "option.dual_language.timer_seconds": "Timer seconds (max 300)",
+  "option.dual_language.key": "Activation key",
+  "option.dual_language.key.value": "Key: %s",
+  "option.dual_language.key.waiting": "Press a key or mouse button...",
+  "option.dual_language.key.unavailable": "Key unavailable",
+  "option.dual_language.controls": "Controls..."
 }

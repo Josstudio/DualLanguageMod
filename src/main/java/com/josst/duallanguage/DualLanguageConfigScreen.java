@@ -1,9 +1,14 @@
 package com.josst.duallanguage;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.StringWidget;
+import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -11,8 +16,10 @@ public final class DualLanguageConfigScreen extends Screen {
     private final Screen parent;
     private EditBox secondaryLanguage;
     private Button modeButton;
+    private Button keyButton;
     private EditBox timerSeconds;
     private DualLanguageConfig.Mode selectedMode;
+    private boolean waitingForKey;
 
     public DualLanguageConfigScreen(Screen parent) {
         super(Component.translatable("screen.dual_language.config"));
@@ -22,7 +29,7 @@ public final class DualLanguageConfigScreen extends Screen {
     @Override
     protected void init() {
         int centerX = this.width / 2;
-        int top = this.height / 2 - 105;
+        int top = this.height / 2 - 125;
         this.selectedMode = DualLanguageConfig.getMode();
 
         this.addRenderableWidget(new StringWidget(
@@ -53,7 +60,7 @@ public final class DualLanguageConfigScreen extends Screen {
         );
         this.secondaryLanguage.setMaxLength(16);
         this.secondaryLanguage.setValue(DualLanguageConfig.getSecondaryLanguage());
-        this.secondaryLanguage.setHint(Component.literal("es_es"));
+        this.secondaryLanguage.setHint(Component.literal("es_mx"));
         this.addRenderableWidget(this.secondaryLanguage);
 
         this.addRenderableWidget(new StringWidget(
@@ -96,6 +103,26 @@ public final class DualLanguageConfigScreen extends Screen {
         this.timerSeconds.setResponder(this::sanitizeTimerInput);
         this.addRenderableWidget(this.timerSeconds);
 
+        this.addRenderableWidget(new StringWidget(
+                centerX - 100,
+                top + 182,
+                200,
+                20,
+                Component.translatable("option.dual_language.key"),
+                this.font
+        ));
+
+        this.keyButton = Button.builder(createKeyMessage(), button -> {
+            this.waitingForKey = true;
+            button.setMessage(Component.translatable("option.dual_language.key.waiting"));
+        }).bounds(centerX - 100, top + 204, 98, 20).build();
+        this.addRenderableWidget(this.keyButton);
+
+        this.addRenderableWidget(Button.builder(Component.translatable("option.dual_language.controls"), button -> {
+            Minecraft minecraft = Minecraft.getInstance();
+            minecraft.setScreen(new KeyBindsScreen(this, minecraft.options));
+        }).bounds(centerX + 2, top + 204, 98, 20).build());
+
         this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> {
             DualLanguageConfig.setSecondaryLanguage(this.secondaryLanguage.getValue());
             DualLanguageConfig.setMode(this.selectedMode);
@@ -103,13 +130,49 @@ public final class DualLanguageConfigScreen extends Screen {
             DualLanguageConfig.save();
             DualLanguageClient.reloadSecondaryLanguage();
             Minecraft.getInstance().setScreen(this.parent);
-        }).bounds(centerX - 100, top + 190, 98, 20).build());
+        }).bounds(centerX - 100, top + 240, 98, 20).build());
 
         this.addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), button -> {
             Minecraft.getInstance().setScreen(this.parent);
-        }).bounds(centerX + 2, top + 190, 98, 20).build());
+        }).bounds(centerX + 2, top + 240, 98, 20).build());
 
         this.setInitialFocus(this.secondaryLanguage);
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        if (this.waitingForKey) {
+            KeyMapping keyMapping = DualLanguageClient.getToggleSecondaryLanguageKey();
+
+            if (keyMapping != null) {
+                keyMapping.setKey(event.isEscape() ? InputConstants.UNKNOWN : InputConstants.getKey(event));
+                saveKeyMappings();
+            }
+
+            this.waitingForKey = false;
+            this.keyButton.setMessage(createKeyMessage());
+            return true;
+        }
+
+        return super.keyPressed(event);
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (this.waitingForKey) {
+            KeyMapping keyMapping = DualLanguageClient.getToggleSecondaryLanguageKey();
+
+            if (keyMapping != null) {
+                keyMapping.setKey(InputConstants.Type.MOUSE.getOrCreate(event.button()));
+                saveKeyMappings();
+            }
+
+            this.waitingForKey = false;
+            this.keyButton.setMessage(createKeyMessage());
+            return true;
+        }
+
+        return super.mouseClicked(event, doubleClick);
     }
 
     private Component createModeMessage() {
@@ -117,6 +180,24 @@ public final class DualLanguageConfigScreen extends Screen {
                 "option.dual_language.mode.value",
                 Component.translatable(this.selectedMode.label().translationKey())
         );
+    }
+
+    private Component createKeyMessage() {
+        KeyMapping keyMapping = DualLanguageClient.getToggleSecondaryLanguageKey();
+
+        if (keyMapping == null) {
+            return Component.translatable("option.dual_language.key.unavailable");
+        }
+
+        return Component.translatable(
+                "option.dual_language.key.value",
+                keyMapping.getTranslatedKeyMessage()
+        );
+    }
+
+    private static void saveKeyMappings() {
+        KeyMapping.resetMapping();
+        Minecraft.getInstance().options.save();
     }
 
     private void sanitizeTimerInput(String value) {

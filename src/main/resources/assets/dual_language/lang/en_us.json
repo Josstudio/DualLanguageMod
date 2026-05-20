@@ -1,0 +1,15 @@
+{
+  "key.category.dual_language.main": "Dual Language",
+  "key.dual_language.toggle_secondary": "Show secondary language",
+  "message.dual_language.secondary_on": "Secondary language: %s (%s keys loaded)",
+  "message.dual_language.secondary_on_timer": "Secondary language: %s (%s keys loaded, %s seconds)",
+  "message.dual_language.secondary_off": "Primary language",
+  "message.dual_language.timer_done": "Secondary language timer ended",
+  "screen.dual_language.config": "Dual Language Settings",
+  "option.dual_language.secondary_language": "Secondary language",
+  "option.dual_language.mode": "Activation mode",
+  "option.dual_language.mode.value": "Mode: %s",
+  "option.dual_language.mode.toggle": "Toggle",
+  "option.dual_language.mode.timer": "Timer",
+  "option.dual_language.timer_seconds": "Timer seconds (max 300)"
+}

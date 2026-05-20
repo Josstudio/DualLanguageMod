@@ -1,0 +1,15 @@
+{
+  "key.category.dual_language.main": "Doble idioma",
+  "key.dual_language.toggle_secondary": "Mostrar idioma secundario",
+  "message.dual_language.secondary_on": "Idioma secundario: %s (%s claves cargadas)",
+  "message.dual_language.secondary_on_timer": "Idioma secundario: %s (%s claves cargadas, %s segundos)",
+  "message.dual_language.secondary_off": "Idioma principal",
+  "message.dual_language.timer_done": "Terminó el temporizador del idioma secundario",
+  "screen.dual_language.config": "Opciones de Doble idioma",
+  "option.dual_language.secondary_language": "Idioma secundario",
+  "option.dual_language.mode": "Modo de activación",
+  "option.dual_language.mode.value": "Modo: %s",
+  "option.dual_language.mode.toggle": "Toggle",
+  "option.dual_language.mode.timer": "Temporizador",
+  "option.dual_language.timer_seconds": "Segundos del temporizador (máx. 300)"
+}

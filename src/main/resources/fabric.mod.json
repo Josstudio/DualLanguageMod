@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "dual_language",
+  "version": "${version}",
+  "name": "Dual Language",
+  "description": "Loads a secondary language pack and toggles it instantly with a keybind.",
+  "authors": [
+    "josst"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.josst.duallanguage.DualLanguageClient"
+    ],
+    "modmenu": [
+      "com.josst.duallanguage.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "dual_language.mixins.json"
+  ],
+  "suggests": {
+    "modmenu": ">=18.0.0"
+  },
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "fabric-api": "*",
+    "minecraft": "~26.1",
+    "java": ">=25"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.josst.duallanguage.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "I18nInvoker"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
